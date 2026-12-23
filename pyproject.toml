@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fjell-cache"
+description = "A scoped read-through cache with bounded capacity, expiry and write invalidation."
+version = "0.1.0a1"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+  "fjell-types @ git+https://github.com/fjellgrunn/python-types@deb16285d7f57ea5e4dc99bd98cae6e60ede4511",
+  "fjell-core @ git+https://github.com/fjellgrunn/python-core@a52f559c3d45a30109ca53cae544a382e5309e34"
+]
+
+[project.urls]
+Repository = "https://github.com/fjellgrunn/python-cache"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.11", "mypy>=1.15", "build>=1.2"]
+
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fjell_cache"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"AGENTS.md" = "fjell_cache/guides/AGENTS.md"
+"docs" = "fjell_cache/guides/docs"
+"fixtures" = "fjell_cache/guides/fixtures"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "docs", "fixtures", "tests", "README.md", "AGENTS.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[tool.ruff]
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","UP","B","SIM"]
