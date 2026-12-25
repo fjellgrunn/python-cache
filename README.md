@@ -1,4 +1,10 @@
+[![Fjell Cache · Python. Fresh reads and invalidation.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-cache.jpg)](https://getfjell.com/cache.html?language=python)
+
+[Field guide](https://getfjell.com/cache.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-cache) · [Connections](https://getfjell.com/architecture.html?language=python#part-cache) · [Playbook](https://github.com/fjellgrunn/python-cache/blob/e71cf8525f33515cd9d2fef7864176678455f733/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell cache for Python
+
+> Reuse reads within a single scope. Test an initial miss, a hit, a failed read and a clean retry. Clear the session before changing readers.
 
 **Source preview · Python 3.11+ · Apache-2.0**
 
