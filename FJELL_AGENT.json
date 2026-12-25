@@ -1,0 +1,63 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-cache",
+  "title": "Application cache",
+  "role": "cache",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-cache",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_cache/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.",
+    "skip": "A single read or a value that must always reflect the latest committed state can go directly to the authority.",
+    "boundary": "A miss, an expired value and an outage have different meanings. Neither an outage nor an eviction proves that the record was deleted."
+  },
+  "integration": {
+    "surface": [
+      "Cache",
+      "CachedStore"
+    ],
+    "approach": "Choose Cache for a reader and CachedStore when writes must invalidate observations. Exercise the finally path for an ambiguous write, then require a fresh underlying read. Use a separate instance for each authorization scope.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Wrap a counting reader. Use two reads of A/0, a write, invalidation and another read. Repeat the same local ID as a different principal.",
+    "accept": "With a valid cached value the second read avoids a load. After invalidation the returned amount reflects the update.",
+    "reject": "Warm the cache as A, start another read, then remove access before it returns and request the same address as B. The old value must not appear. Also force a failed load followed by a clean retry.",
+    "report": "Show a timeline of reads, invalidations and source calls. Omit principal identifiers and raw cache keys from logs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-cache",
+    "revision": "e71cf8525f33515cd9d2fef7864176678455f733",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "819b1793e1adcb4570faf4b9d4fc3e9ee13260b98efeb4dec1c87f6de9de8b35",
+    "url": "https://github.com/fjellgrunn/python-cache/blob/e71cf8525f33515cd9d2fef7864176678455f733/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-lib",
+    "python-client-api",
+    "providers"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
